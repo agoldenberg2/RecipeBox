@@ -1,29 +1,24 @@
 import { useState } from 'react';
 import RecipeCard from '../components/RecipeCard';
+import { searchRecipes } from '../services/RecipeApi';
+
 function SearchPage() {
   const [search, setSearch] = useState('');
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  async function searchRecipes() {
+  async function handleSearch() {
     if (!search.trim()) return;
 
     setLoading(true);
     setError('');
 
     try {
-      const response = await fetch(
-        `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(search)}`
-      );
-
-      if (!response.ok) {
-        throw new Error('Could not load recipes');
-      }
-
-      const data = await response.json();
-      setRecipes(data.meals || []);
+      const results = await searchRecipes(search.trim());
+      setRecipes(results);
     } catch (error) {
+      setRecipes([]);
       setError('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
@@ -41,19 +36,21 @@ function SearchPage() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <button onClick={searchRecipes}>Search</button>
+      <button onClick={handleSearch} disabled={loading}>
+        Search
+      </button>
 
       {loading && <p>Loading recipes...</p>}
       {error && <p>{error}</p>}
 
       <div className="recipes-container">
-  {recipes.map((recipe) => (
-    <RecipeCard
-      key={recipe.idMeal}
-      recipe={recipe}
-    />
-  ))}
-</div>
+        {recipes.map((recipe) => (
+          <RecipeCard
+            key={recipe.idMeal}
+            recipe={recipe}
+          />
+        ))}
+      </div>
     </div>
   );
 }

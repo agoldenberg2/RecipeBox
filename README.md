@@ -17,23 +17,42 @@ easier without having to search through multiple websites.
 - CSS
 - Vitest
 - React Testing Library
+- LocalStorage
+
+## Features
+- Search for recipes by name
+- View recipes and pictures
+- Save and remove from favorites
+- Register, log in, and out
+- Save favorites and meals between sessions
+- Keep saved recipes for diffrent users
+- Access protected pages
+- Designed for mobile and desktop
+
 
 ## Installation
 
-- Search for recipes by name
-- View recipe pictures and categories
-- Save and remove favorite recipes
-- Plan meals for each day of the week
-- Navigate between different pages
-- Responsive design for mobile and desktop
+- Clone GitHub
+- Open is VS Code
+- Install dependencies using npm install
+- Create a .env file
+- Add enviornemnt variable
+- Start Application using rpm run dev
+
 
 ## Routes
 
 - Home: Introduction to RecipeBox
 - Search Recipes: Search for meals using TheMealDB API
 - Favorites: View saved recipes
+- Login: Log in to account
+- Register: Create a new account
 - Meal Planner: Organize meals for the week
 - 404 Page: Displays when a page doesn't exist
+
+## Authentication
+RecipeBox uses React Contect to manage authentication. Users can create log i and log out. 
+I used authentication systems we learned in Week 10. A mock token is cretaed when a user logs in and then it is stored in sessionStorage. This expires after a hour. Passwords are hashed and stored locally. The Favorites and Meal Planner pages are protected and require users to log in before accessing them.
 
 ## API
 
@@ -60,9 +79,25 @@ API Website: https://www.themealdb.com/api.php
 
 RecipeBox uses Vitest and React Testing Library.
 
-To run the tests:
+Tests:
+- Home page
+- Navigation
+- Recipe Search
+- Favs
+- Meal Planning
+- Authentication
+- Protected routes
+- API responses
+- API errors
 
-npm run test -- --run
+## Testing results
+- Test files passed: 9
+- Total tests passed: 34
+- Statement coverage: 72.77%
+- Branch coverage: 65.82%
+- Function coverage: 78.68%
+- Line coverage: 72.43%
+
 
 ## Deployment
 
@@ -76,8 +111,9 @@ Website https://recipebox-ten.vercel.app/
 - User authentication has not been added yet.
 - Recipe details and cooking instructions are not displayed yet.
 
-## Future Improvements
+## Screenshots
 
-For my final project, I plan to add user authentication,
-save user data between sessions, and improve the recipe
-searching and meal planning features.
+![Search Page](image-1.png)
+![Favorite Page](image-2.png)
+![Meal Plan Page](image-3.png)
+![Login Page](image-4.png)

@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { RecipeProvider } from '../context/RecipeContext';
 import RecipeCard from './RecipeCard';
-
+import { AuthProvider } from '../context/AuthContext';
 const recipe = {
   idMeal: '123',
   strMeal: 'Chicken Pasta',
@@ -13,9 +13,11 @@ const recipe = {
 describe('RecipeCard', () => {
   it('displays the recipe name', () => {
     render(
-      <RecipeProvider>
-        <RecipeCard recipe={recipe} />
-      </RecipeProvider>
+      <AuthProvider>
+        <RecipeProvider>
+          <RecipeCard recipe={recipe} />
+        </RecipeProvider>
+      </AuthProvider>
     );
 
     expect(
@@ -25,9 +27,11 @@ describe('RecipeCard', () => {
 
   it('allows users to save and remove favorites', () => {
     render(
-      <RecipeProvider>
-        <RecipeCard recipe={recipe} />
-      </RecipeProvider>
+      <AuthProvider>
+        <RecipeProvider>
+          <RecipeCard recipe={recipe} />
+        </RecipeProvider>
+      </AuthProvider>
     );
 
     const saveButton = screen.getByRole('button', {

@@ -2,13 +2,15 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { RecipeProvider } from '../context/RecipeContext';
 import FavoritesPage from './FavoritesPage';
-
+import { AuthProvider } from '../context/AuthContext';
 describe('FavoritesPage', () => {
   it('displays the Favorites heading', () => {
     render(
-      <RecipeProvider>
-        <FavoritesPage />
-      </RecipeProvider>
+      <AuthProvider>
+        <RecipeProvider>
+          <FavoritesPage />
+        </RecipeProvider>
+      </AuthProvider>
     );
 
     expect(
@@ -18,9 +20,11 @@ describe('FavoritesPage', () => {
 
   it('shows a message when no recipes are saved', () => {
     render(
-      <RecipeProvider>
-        <FavoritesPage />
-      </RecipeProvider>
+      <AuthProvider>
+        <RecipeProvider>
+          <FavoritesPage />
+        </RecipeProvider>
+      </AuthProvider>
     );
 
     expect(

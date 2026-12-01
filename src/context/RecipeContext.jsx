@@ -1,28 +1,53 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
+import { useAuth } from './AuthContext';
 
 const RecipeContext = createContext();
 
 export function RecipeProvider({ children }) {
+  const { user } = useAuth();
 
-  // Load saved favorites from localStorage
+  const username = user?.username || 'guest';
+
+  return (
+    <UserRecipeProvider key={username} username={username}>
+      {children}
+    </UserRecipeProvider>
+  );
+}
+
+function UserRecipeProvider({ children, username }) {
+  const favoritesKey = `favorites_${username}`;
+  const mealPlanKey = `mealPlan_${username}`;
+
+  // Load favorites for the current user
   const [favorites, setFavorites] = useState(() => {
     try {
-      const saved = localStorage.getItem('favorites');
+      const saved = localStorage.getItem(favoritesKey);
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
     }
   });
 
-  // Load saved meal plans from localStorage
+  // Load meal plans for the current user
   const [mealPlan, setMealPlan] = useState(() => {
     try {
-      const saved = localStorage.getItem('mealPlan');
+      const saved = localStorage.getItem(mealPlanKey);
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
     }
   });
+
+  // Save favorites whenever they change
+  useEffect(() => {
+    localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+  }, [favorites, favoritesKey]);
+
+  // Save meal plans whenever they change
+  useEffect(() => {
+    localStorage.setItem(mealPlanKey, JSON.stringify(mealPlan));
+  }, [mealPlan, mealPlanKey]);
 
   function addFavorite(recipe) {
     setFavorites((prev) => {
@@ -30,41 +55,27 @@ export function RecipeProvider({ children }) {
         return prev;
       }
 
-      const updated = [...prev, recipe];
-      localStorage.setItem('favorites', JSON.stringify(updated));
-      return updated;
+      return [...prev, recipe];
     });
   }
 
   function removeFavorite(id) {
-    setFavorites((prev) => {
-      const updated = prev.filter(
-        (recipe) => recipe.idMeal !== id
-      );
-
-      localStorage.setItem('favorites', JSON.stringify(updated));
-      return updated;
-    });
+    setFavorites((prev) =>
+      prev.filter((recipe) => recipe.idMeal !== id)
+    );
   }
 
   function addMeal(day, recipe) {
-    setMealPlan((prev) => {
-      const updated = {
-        ...prev,
-        [day]: recipe
-      };
-
-      localStorage.setItem('mealPlan', JSON.stringify(updated));
-      return updated;
-    });
+    setMealPlan((prev) => ({
+      ...prev,
+      [day]: recipe
+    }));
   }
 
   function removeMeal(day) {
     setMealPlan((prev) => {
       const updated = { ...prev };
       delete updated[day];
-
-      localStorage.setItem('mealPlan', JSON.stringify(updated));
       return updated;
     });
   }

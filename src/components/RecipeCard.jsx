@@ -1,6 +1,26 @@
+import PropTypes from 'prop-types';
 import { useRecipes } from '../context/RecipeContext';
 
+const recipePropTypes = {
+  recipe: PropTypes.shape({
+    idMeal: PropTypes.string.isRequired,
+    strMeal: PropTypes.string.isRequired,
+    strMealThumb: PropTypes.string.isRequired,
+    strCategory: PropTypes.string
+  }).isRequired
+};
+
 function RecipeCard({ recipe }) {
+  // Validate recipe props during development
+  if (import.meta.env.DEV) {
+    PropTypes.checkPropTypes(
+      recipePropTypes,
+      { recipe },
+      'prop',
+      'RecipeCard'
+    );
+  }
+
   const { favorites, addFavorite, removeFavorite } = useRecipes();
 
   const isFavorite = favorites.some(
